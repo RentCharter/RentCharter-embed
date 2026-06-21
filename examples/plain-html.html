@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>RentCharter widget — plain HTML</title>
+  </head>
+  <body>
+    <h1>Check your rent</h1>
+
+    <!-- 1) Where the widget should appear -->
+    <div id="rentcharter-widget-YOUR_KEY"></div>
+
+    <!-- 2) The loader (auto-mounts into the div above, auto-resizes) -->
+    <script
+      src="https://cdn.jsdelivr.net/npm/rentcharter-embed"
+      data-rentcharter-key="YOUR_KEY"
+      async
+    ></script>
+
+    <!--
+      Replace YOUR_KEY in BOTH places with the key from
+      https://rentcharter.org/for-unions
+
+      Prefer programmatic control? Drop the data-attribute script and do:
+
+      <script src="https://cdn.jsdelivr.net/npm/rentcharter-embed"></script>
+      <script>
+        RentCharter.mount('#rentcharter-widget-YOUR_KEY', { key: 'YOUR_KEY' });
+      </script>
+    -->
+  </body>
+</html>
