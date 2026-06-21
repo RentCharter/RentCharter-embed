@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>RentCharter widget — Vue 3</title>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/rentcharter-embed"></script>
+  </head>
+  <body>
+    <div id="app">
+      <h1>Check your rent</h1>
+      <div ref="widget"></div>
+    </div>
+
+    <script>
+      const { createApp, onMounted, onUnmounted, ref } = Vue;
+
+      createApp({
+        setup() {
+          const widget = ref(null);
+          let iframe = null;
+
+          onMounted(() => {
+            // RentCharter is the global from the loader script above.
+            iframe = RentCharter.mount(widget.value, { key: "YOUR_KEY" });
+          });
+          onUnmounted(() => {
+            iframe && iframe.dispatchEvent(new Event("rentcharter:destroy"));
+          });
+
+          return { widget };
+        },
+      }).mount("#app");
+    </script>
+  </body>
+</html>
